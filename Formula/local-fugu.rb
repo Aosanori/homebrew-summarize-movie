@@ -1,8 +1,8 @@
 class LocalFugu < Formula
   desc "Multi-model orchestrator for coding agents, with a MAGI console"
   homepage "https://github.com/Aosanori/local-fugu"
-  url "https://github.com/Aosanori/local-fugu/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "7b170d919420e7b5133e30308810adaad32beb85ed3903f3e0beed759f6ed4c1"
+  url "https://github.com/Aosanori/local-fugu/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "03a1f29514f3c4b31a9e11a82fe27337dbde88aa75327a254942ff6787597d3a"
   license "MIT"
   head "https://github.com/Aosanori/local-fugu.git", branch: "main"
 

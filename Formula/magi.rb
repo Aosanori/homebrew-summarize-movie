@@ -1,10 +1,10 @@
-class LocalFugu < Formula
+class Magi < Formula
   desc "Multi-model orchestrator for coding agents, with a MAGI console"
-  homepage "https://github.com/Aosanori/local-fugu"
-  url "https://github.com/Aosanori/local-fugu/archive/refs/tags/v0.2.1.tar.gz"
-  sha256 "141ad4e9cd78744ac35bb84ac62494a9fa450896c078c3ff888741ebde3cd460"
+  homepage "https://github.com/Aosanori/magi"
+  url "https://github.com/Aosanori/magi/archive/refs/tags/v0.3.0.tar.gz"
+  sha256 "e0d453f987030bcd6f937d5446c92dc71495ebca2a375bf3a619e84b1d33a3bd"
   license "MIT"
-  head "https://github.com/Aosanori/local-fugu.git", branch: "main"
+  head "https://github.com/Aosanori/magi.git", branch: "main"
 
   depends_on "bun"
   depends_on :macos
@@ -16,25 +16,20 @@ class LocalFugu < Formula
     # lives in etc, where Homebrew leaves it alone across upgrades. Symlinking
     # it back keeps the code's own default path (../config.json) pointing at
     # the copy the user actually edits.
-    (etc/"local-fugu").install libexec/"config.json" => "config.json"
-    libexec.install_symlink etc/"local-fugu/config.json"
-
-    (bin/"local-fugu").write <<~EOS
-      #!/bin/bash
-      export FUGU_CONFIG="${FUGU_CONFIG:-#{etc}/local-fugu/config.json}"
-      exec "#{Formula["bun"].opt_bin}/bun" run "#{libexec}/src/server.ts" "$@"
-    EOS
+    (etc/"magi").install libexec/"config.json" => "config.json"
+    libexec.install_symlink etc/"magi/config.json"
 
     (bin/"magi").write <<~EOS
       #!/bin/bash
-      exec "#{Formula["bun"].opt_bin}/bun" run "#{libexec}/scripts/magi.ts" "$@"
+      export MAGI_CONFIG="${MAGI_CONFIG:-#{etc}/magi/config.json}"
+      exec "#{Formula["bun"].opt_bin}/bun" run "#{libexec}/src/cli.ts" "$@"
     EOS
   end
 
   def caveats
     <<~EOS
-      local-fugu fans a turn out to several local models, so it needs a model
-      runtime already serving them:
+      magi fans a turn out to several local models, so it needs a model runtime
+      already serving them:
 
         1. LM Studio (https://lmstudio.ai/) with the pool loaded, e.g.
              lms load qwen/qwen3.8-27b   --context-length 65536 --gpu max -y
@@ -43,12 +38,13 @@ class LocalFugu < Formula
            Load with an explicit context and no TTL — an idle unload mid
            fan-out fails the turn.
 
-        2. Edit the pool to match what you actually run:
-             #{etc}/local-fugu/config.json
+        2. Edit the pool to match what you actually run, or pick it from the
+           console's POOL button:
+             #{etc}/magi/config.json
 
       Then:
 
-        local-fugu          # OpenAI-compatible gateway on :4141
+        magi serve          # OpenAI-compatible gateway on :4141
         magi                # MAGI console in the terminal
 
       Point a client at http://localhost:4141/v1, or open that URL in a
@@ -58,10 +54,10 @@ class LocalFugu < Formula
   end
 
   test do
-    # Both commands are long-running servers/consoles, so exercise the parts
-    # that must be intact for them to start: a parseable config and a module
-    # graph that loads.
-    assert_path_exists etc/"local-fugu/config.json"
+    # magi and `magi serve` are both long-running, so exercise the parts that
+    # must be intact for them to start: a parseable config and a module graph
+    # that loads.
+    assert_path_exists etc/"magi/config.json"
     system Formula["bun"].opt_bin/"bun", "-e",
            "const c = await import('#{libexec}/src/config.ts'); " \
            "if (!c.config.pool.length) throw new Error('empty pool')"

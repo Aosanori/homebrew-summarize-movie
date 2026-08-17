@@ -1,8 +1,8 @@
 class Magi < Formula
   desc "Multi-model orchestrator for coding agents, with a MAGI console"
   homepage "https://github.com/Aosanori/magi"
-  url "https://github.com/Aosanori/magi/archive/refs/tags/v0.5.0.tar.gz"
-  sha256 "16866d70e7d7650c412196b5464df9f4cdf7668afeb9561767da1ca8aef82a74"
+  url "https://github.com/Aosanori/magi/archive/refs/tags/v0.5.1.tar.gz"
+  sha256 "73df71818bbee958218a2a5ab19e921d495fa78103f2412f0913b8a128eb479c"
   license "MIT"
   head "https://github.com/Aosanori/magi.git", branch: "main"
 

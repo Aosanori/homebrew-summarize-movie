@@ -1,8 +1,8 @@
 class Magi < Formula
   desc "Multi-model orchestrator for coding agents, with a MAGI console"
   homepage "https://github.com/Aosanori/magi"
-  url "https://github.com/Aosanori/magi/archive/refs/tags/v0.4.0.tar.gz"
-  sha256 "e29e1b94df529d1d43d1d8df0196ba3a9cf435f636406fed52916dac47d9539f"
+  url "https://github.com/Aosanori/magi/archive/refs/tags/v0.5.0.tar.gz"
+  sha256 "16866d70e7d7650c412196b5464df9f4cdf7668afeb9561767da1ca8aef82a74"
   license "MIT"
   head "https://github.com/Aosanori/magi.git", branch: "main"
 
@@ -44,8 +44,8 @@ class Magi < Formula
 
       Then:
 
-        magi serve          # OpenAI-compatible gateway on :4141
-        magi                # MAGI console in the terminal
+        magi                # gateway + MAGI console, one command
+        magi serve          # gateway alone, no console
 
       Point a client at http://localhost:4141/v1, or open that URL in a
       browser for the same console. Verification scorers default to
